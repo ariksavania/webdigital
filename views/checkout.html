@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Checkout - Premiumking</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .checkout-page { padding: 36px 0; }
+        .checkout-grid { display:flex; gap:24px; align-items: flex-start; }
+        .checkout-left { flex: 1; background: white; padding:20px; border-radius:12px; }
+        .checkout-right { width:360px; background:white; padding:20px; border-radius:12px; }
+        .product-summary { display:flex; gap:12px; align-items:center; }
+        .product-summary img { width:84px; height:84px; object-fit:cover; border-radius:8px; }
+        .qty-controls { display:flex; gap:8px; align-items:center; }
+        .btn-ghost { background:#f1f5f9; border:1px solid #e2e8f0; padding:8px 12px; border-radius:8px; cursor:pointer; }
+        .variant-select { width:100%; padding:8px; border-radius:8px; border:1px solid #e2e8f0; }
+        .summary-row { display:flex; justify-content:space-between; margin:8px 0; }
+    </style>
+</head>
+<body>
+    <nav class="navbar"><div class="container"><div class="logo"><h1>👑 Premiumking</h1></div></div></nav>
+    <section class="checkout-page">
+        <div class="container">
+            <div class="checkout-grid">
+                <div class="checkout-left">
+                    <h2>Checkout</h2>
+                    <div id="productBlock" style="margin-top:12px"></div>
+
+                    <h3 style="margin-top:18px">Informasi Pembeli</h3>
+                    <div style="margin-top:8px">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="buyerName" placeholder="Nama Anda" style="width:100%; padding:10px; border-radius:8px; border:1px solid #e2e8f0; margin-top:6px;">
+                    </div>
+                    <div style="margin-top:8px">
+                        <label>Nomor WhatsApp</label>
+                        <input type="text" id="buyerWhatsapp" placeholder="62823xxxx" style="width:100%; padding:10px; border-radius:8px; border:1px solid #e2e8f0; margin-top:6px;">
+                    </div>
+                    <div style="margin-top:8px">
+                        <label>Email (opsional)</label>
+                        <input type="email" id="buyerEmail" placeholder="email@example.com" style="width:100%; padding:10px; border-radius:8px; border:1px solid #e2e8f0; margin-top:6px;">
+                    </div>
+
+                    <div style="margin-top:18px">
+                        <label>Metode Pembayaran</label>
+                        <select id="paymentMethodCheckout" style="width:100%; padding:10px; border-radius:8px; border:1px solid #e2e8f0; margin-top:6px;">
+                            <option value="">Pilih metode pembayaran</option>
+                            <option value="QRIS">QRIS</option>
+                            <option value="Saldo Web">Saldo Web</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-top:18px; text-align:left">
+                        <button class="btn btn-primary" id="placeOrderBtn">Lanjut ke Pembayaran</button>
+                    </div>
+                </div>
+
+                <aside class="checkout-right">
+                    <h3>Ringkasan Pesanan</h3>
+                    <div id="orderSummary" style="margin-top:12px"></div>
+                    <div style="margin-top:12px; font-size:13px; color:#64748b">Setelah tombol pembayaran ditekan, Anda akan diarahkan ke WhatsApp untuk verifikasi (kecuali metode QRIS).</div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <script src="/js/checkout.js?v=1.0"></script>
+</body>
+</html>

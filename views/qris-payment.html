@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran QRIS - Premiumking</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(124, 58, 237, 0.3);
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #1f2937;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .payment-info {
+            background: #f3f4f6;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+            border-top: 2px solid white;
+            padding-top: 15px;
+        }
+
+        .info-label {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .info-value {
+            color: #1f2937;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .info-value.amount {
+            background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 20px;
+        }
+
+        .qris-box {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.05) 0%, rgba(6, 182, 212, 0.05) 100%);
+            border-radius: 12px;
+            border: 2px dashed #7c3aed;
+        }
+
+        .qris-title {
+            color: #6b7280;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .qris-code {
+            width: 280px;
+            height: 280px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .qris-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 10px;
+        }
+
+        .qris-code svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .qris-loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7c3aed;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f4f6;
+            border-top-color: #7c3aed;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .instructions {
+            background: #f0fdf4;
+            border-left: 4px solid #10b981;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+
+        .instructions h3 {
+            color: #065f46;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+        }
+
+        .instructions li {
+            color: #2d6a4f;
+            font-size: 13px;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+        .timer {
+            text-align: center;
+            color: #ef4444;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .timer.warning {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #fef3c7;
+            color: #92400e;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .qrs-code {
+                width: 220px;
+                height: 220px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💳 Pembayaran QRIS</h1>
+            <p>Selesaikan pembayaran Anda menggunakan QRIS</p>
+            <span class="status-badge">Menunggu Pembayaran</span>
+        </div>
+
+        <div class="payment-info">
+            <div class="info-row">
+                <span class="info-label">Order ID</span>
+                <span class="info-value" id="orderId">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Metode Pembayaran</span>
+                <span class="info-value">QRIS</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Total Pembayaran</span>
+                <span class="info-value amount" id="totalPrice">-</span>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>Cara Pembayaran:</h3>
+            <ol>
+                <li><strong>Nominal pembayaran:</strong> <span id="totalPrice-text" style="color: #7c3aed; font-weight: bold;">-</span></li>
+                <li>Buka aplikasi e-wallet / m-banking yang mendukung QRIS</li>
+                <li>Pilih menu <strong>Scan</strong> lalu scan QR di bawah</li>
+                <li>Pastikan nominal sesuai, lalu selesaikan pembayaran</li>
+                <li>Halaman ini akan otomatis mengecek status pembayaran</li>
+            </ol>
+        </div>
+
+        <div class="qris-box">
+            <div class="qris-title">📱 Scan QRIS di bawah</div>
+            <div class="qris-code" id="qrisCode">
+                <div class="qris-loading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+            <div style="margin-top: 16px; padding: 14px; background: white; border-radius: 8px; text-align: left;">
+                <p style="margin-bottom: 10px;"><strong>Order ID:</strong> <span id="orderId-text" style="color: #7c3aed;">-</span></p>
+                <p style="margin-bottom: 0;"><strong>Total:</strong> <span id="totalPrice-detail" style="font-weight: bold; font-size: 18px;">-</span></p>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="confirmPaymentTemp()">
+                ✓ Saya Sudah Bayar
+            </button>
+            <button class="btn btn-secondary" onclick="goBack()">
+                ← Kembali
+            </button>
+        </div>
+
+        <div class="timer">
+            <span>⏱️ Berlaku hingga: <span id="expiryTime">-</span></span>
+        </div>
+    </div>
+
+    <!-- Midtrans Snap library -->
+    <script id="midtrans-lib"></script>
+    
+    <script>
+        let orderId = null;
+        let checkCount = 0;
+        const maxChecks = 60; // Check for 5 minutes
+
+        // Initialize page
+        async function init() {
+            try {
+                orderId = getOrderId();
+                document.getElementById('orderId').textContent = orderId;
+                document.getElementById('orderId-text').textContent = orderId;
+
+                // Get order details
+                const orderResponse = await fetch(`/api/orders/${orderId}`);
+                if (!orderResponse.ok) throw new Error('Order not found');
+
+                const order = await orderResponse.json();
+                const totalFormatted = formatCurrency(order.total_price);
+                document.getElementById('totalPrice').textContent = totalFormatted;
+                document.getElementById('totalPrice-text').textContent = totalFormatted;
+                document.getElementById('totalPrice-detail').textContent = totalFormatted;
+
+                // Request QR image from backend
+                try {
+                    const qrisResponse = await fetch('/api/payment/qris', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ orderId, totalPrice: order.total_price })
+                    });
+                    const qrisData = await qrisResponse.json();
+                    if (qrisResponse.ok && qrisData && qrisData.qrCode) {
+                        displayQRCode(qrisData.qrCode);
+                        if (qrisData.paymentUrl) {
+                            showPaymentUrl(qrisData.paymentUrl);
+                        }
+                        if (qrisData.expiryTime) {
+                            document.getElementById('expiryTime').textContent = new Date(qrisData.expiryTime).toLocaleTimeString('id-ID');
+                        } else {
+                            const expiryDate = new Date(Date.now() + 15 * 60 * 1000);
+                            document.getElementById('expiryTime').textContent = expiryDate.toLocaleTimeString('id-ID');
+                        }
+                    } else {
+                        showQrisFallback(qrisData?.error || 'QRIS sedang bermasalah, silakan hubungi admin.');
+                    }
+                } catch (qrisErr) {
+                    console.error('QRIS fetch error:', qrisErr);
+                    showQrisFallback('QRIS sedang bermasalah, silakan hubungi admin.');
+                }
+
+                // Start checking for payment status
+                startPaymentCheck();
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('orderId').textContent = 'Error';
+            }
+        }
+
+        // Display QR Code Image
+        function displayQRCode(qrImageData) {
+            const qrisBox = document.getElementById('qrisCode');
+            qrisBox.innerHTML = `
+                <img src="${qrImageData}" alt="QRIS CODE" style="width: 100%; height: 100%; object-fit: contain; padding: 10px;">
+            `;
+        }
+
+        function showQrisFallback(message) {
+            const qrisBox = document.getElementById('qrisCode');
+            if (!qrisBox) return;
+            qrisBox.innerHTML = `
+                <div style="padding: 12px; color: #92400e; background: #fef3c7; border-radius: 8px; font-size: 13px; line-height: 1.5; text-align: left;">
+                    <strong>QRIS belum tersedia.</strong><br>
+                    ${String(message || '').replace(/</g, '&lt;').replace(/>/g, '&gt;')}<br>
+                    Silakan klik <strong>"Saya Sudah Bayar"</strong> setelah pembayaran dikonfirmasi admin.
+                </div>
+            `;
+        }
+
+        function showPaymentUrl(url) {
+            const qrisBox = document.querySelector('.qris-box');
+            if (!qrisBox || !url) return;
+
+            const wrapper = document.createElement('div');
+            wrapper.style.marginTop = '10px';
+            wrapper.innerHTML = `
+                <a href="${String(url).replace(/"/g, '&quot;')}" target="_blank" rel="noopener" class="btn btn-secondary" style="width: 100%;">
+                    Buka Link Pembayaran
+                </a>
+            `;
+            qrisBox.appendChild(wrapper);
+        }
+
+        // Get Order ID from URL
+        function getOrderId() {
+            const path = window.location.pathname;
+            return path.split('/').pop();
+        }
+
+        // Format currency
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // Check payment status periodically
+        function startPaymentCheck() {
+            const interval = setInterval(() => {
+                checkPaymentStatus(interval);
+            }, 5000); // Check every 5 seconds
+        }
+
+        // Check if payment has been confirmed
+        async function checkPaymentStatus(interval) {
+            try {
+                const syncResponse = await fetch(`/api/payment/qris/status/${orderId}`);
+                if (!syncResponse.ok) {
+                    throw new Error('Gagal sinkron status pembayaran');
+                }
+                const syncData = await syncResponse.json();
+
+                checkCount++;
+
+                const paymentStatus = (syncData.payment_status || '').toLowerCase();
+
+                // If payment confirmed
+                if (paymentStatus === 'confirmed' || paymentStatus === 'paid') {
+                    clearInterval(interval);
+                    showSuccessMessage();
+                    return;
+                }
+
+                // Stop checking after max attempts
+                if (checkCount >= maxChecks) {
+                    clearInterval(interval);
+                    const timer = document.querySelector('.timer');
+                    if (timer) {
+                        timer.innerHTML = '⏱️ Waktu pembayaran telah berakhir';
+                        timer.style.color = '#ef4444';
+                    }
+                }
+            } catch (error) {
+                console.error('Error checking payment:', error);
+            }
+        }
+
+        // Show success message
+        async function showSuccessMessage() {
+            try {
+                // Get order details to get customer email
+                const orderResponse = await fetch(`/api/orders/${orderId}`);
+                const order = await orderResponse.json();
+                
+                const container = document.querySelector('.container');
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px 0;">
+                        <div style="font-size: 60px; margin-bottom: 20px;">✓</div>
+                        <h1 style="color: #10b981; margin-bottom: 10px;">Pembayaran Berhasil!</h1>
+                        <p style="color: #6b7280; margin-bottom: 30px;">Terima kasih atas pembelian Anda</p>
+                        <p style="color: #6b7280; margin-bottom: 10px;">Account Anda tersedia di menu <strong>Akun Saya</strong></p>
+                        <p style="color: #999; font-size: 12px; margin-bottom: 30px;">📧 Email: ${order.customer_email}</p>
+                        <div style="display: flex; gap: 10px; justify-content: center;">
+                            <button class="btn btn-primary" id="viewAccountsBtn">
+                                📦 Lihat Akun Saya
+                            </button>
+                            <button class="btn btn-secondary" onclick="window.location.href='/'>
+                                ← Kembali ke Beranda
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                // Auto-redirect after short delay so customer sees their accounts immediately
+                const base = 'https://web.premiumking.cloud/my-accounts';
+                const redirectTarget = order.customer_email ? base + '?email=' + encodeURIComponent(order.customer_email) : base;
+                // Allow user to click immediately as well
+                const viewBtn = document.getElementById('viewAccountsBtn');
+                if (viewBtn) viewBtn.addEventListener('click', () => { window.location.href = redirectTarget; });
+                setTimeout(() => { window.location.href = redirectTarget; }, 1800);
+            } catch (error) {
+                console.error('Error showing success:', error);
+                const container = document.querySelector('.container');
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px 0;">
+                        <div style="font-size: 60px; margin-bottom: 20px;">✓</div>
+                        <h1 style="color: #10b981; margin-bottom: 10px;">Pembayaran Berhasil!</h1>
+                        <p style="color: #6b7280; margin-bottom: 30px;">Terima kasih atas pembelian Anda</p>
+                            <button class="btn btn-primary" onclick="window.location.href='https://web.premiumking.cloud/my-accounts'">
+                            📦 Lihat Akun Saya
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // Go back to checkout
+        function goBack() {
+            window.history.back();
+        }
+
+        // Temporary: Confirm payment manually (for MVP testing)
+        async function confirmPaymentTemp() {
+            try {
+                const response = await fetch(`/api/orders/${orderId}/confirm-payment`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    console.log('✓ Payment confirmed');
+                    showSuccessMessage();
+                } else {
+                    alert('Gagal confirm payment: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Error confirming payment:', error);
+                alert('Error: ' + error.message);
+            }
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

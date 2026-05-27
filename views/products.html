@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produk - Premiumking | Digital Store Akun Premium</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/config.js"></script>
+    <style>
+        .products-page {
+            padding: 60px 0;
+        }
+
+        .products-page h1 {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 12px;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .products-page .breadcrumb {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .products-page .breadcrumb a {
+            color: #7c3aed;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .breadcrumb .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-section {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .filter-btn:hover {
+            border-color: #7c3aed;
+        }
+
+        .promo-banner {
+            background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 60px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(124, 58, 237, 0.25);
+        }
+
+        .promo-banner h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .promo-banner p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>👑 Premiumking</h1>
+                <p>All Your Premium Needs</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Beranda</a></li>
+                <li><a href="/products">Produk</a></li>
+                <li><a href="/#how-to">Cara Order</a></li>
+                <li><a href="/#faq">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- PRODUCTS PAGE -->
+    <section class="products-page">
+        <div class="container">
+            <h1>Semua Produk Premium</h1>
+            <div class="breadcrumb">
+                <a href="/" class="back-home">← Beranda</a> / Produk
+            </div>
+
+            <div class="promo-banner">
+                <h2>✨ Dapatkan Akun Premium Terpercaya & Legal!</h2>
+                <p>Harga terjangkau, proses kilat, garansi full 24 jam</p>
+            </div>
+
+            <div class="filter-section" aria-label="Kategori Produk">
+                <button class="filter-btn active" type="button" data-category="Produk Digital">Produk Digital</button>
+                <button class="filter-btn" type="button" data-category="Char Pointblank">Char Pointblank</button>
+                <button class="filter-btn" type="button" data-category="Source Code">Source Code</button>
+            </div>
+
+            <div id="productsList" class="products-grid">
+                <!-- Products akan dimuat dari API -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Premiumking</h3>
+                    <p>Penyedia layanan produk digital dan akun premium terpercaya di Indonesia dengan sistem otomatis 24 jam.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Layanan Kami</h3>
+                    <ul>
+                        <li><a href="/products">Produk</a></li>
+                        <li><a href="/#how-to">Cara Order</a></li>
+                        <li><a href="/#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Bantuan</h3>
+                    <ul>
+                        <li><a href="#" id="helpWhatsappBtn" target="_blank">Hubungi Admin</a></li>
+                        <li><a href="/#faq">Pusat Bantuan</a></li>
+                        <li><a href="/terms">Syarat & Ketentuan</a></li>
+                        <li><a href="/privacy">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Premiumking. All rights reserved. Made with ❤️ in Indonesia</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CHECKOUT MODAL -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCheckout()">&times;</span>
+            <h2>Checkout</h2>
+            <div id="checkoutForm">
+                <div class="form-group">
+                    <label>Produk:</label>
+                    <input type="text" id="productName" disabled>
+                </div>
+                <div class="form-group price-row" style="display:flex; gap:12px; align-items:center;">
+                    <div style="flex:1;">
+                        <label>Total Harga:</label>
+                        <input type="text" id="productPrice" disabled>
+                    </div>
+                    <div style="width:180px; text-align:center;">
+                        <label>Jumlah:</label>
+                        <div style="display:flex; align-items:center; justify-content:center; gap:8px;">
+                            <button type="button" class="btn btn-secondary" onclick="decreaseQuantity()">-</button>
+                            <input type="number" id="orderQuantity" value="1" min="1" step="1" readonly>
+                            <button type="button" class="btn btn-secondary" onclick="increaseQuantity()">+</button>
+                        </div>
+                        <div><span id="orderStockInfo" style="font-size:13px; color:#64748b;">&nbsp;</span></div>
+                        <div class="qty-hint" style="margin-top:6px;font-size:12px;color:#64748b;">Gunakan tombol + / - untuk mengubah jumlah</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Nama Lengkap:</label>
+                    <input type="text" id="customerName" placeholder="Masukkan nama Anda" required>
+                </div>
+                <div class="form-group">
+                    <label>Nomor WhatsApp:</label>
+                    <input type="text" id="customerWhatsapp" placeholder="Contoh: 6282312345678" required>
+                </div>
+                <div class="form-group">
+                    <label>Email (opsional):</label>
+                    <input type="email" id="customerEmail" placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Metode Pembayaran:</label>
+                    <select id="paymentMethod" required>
+                        <option value="">Pilih metode pembayaran</option>
+                        <option value="QRIS">QRIS</option>
+                        <option value="Saldo Web">Saldo Web</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="submitOrder()">Lanjut ke Pembayaran</button>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize WhatsApp links from config
+        function initWhatsappLinks() {
+            const waNumber = window.CONFIG?.whatsappNumber || '6281366815408';
+            const helpBtn = document.getElementById('helpWhatsappBtn');
+            if (helpBtn) helpBtn.href = `https://wa.me/${waNumber}`;
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initWhatsappLinks);
+        } else {
+            initWhatsappLinks();
+        }
+    </script>
+
+    <script src="/js/main.js?v=3.4"></script>
+</body>
+</html>

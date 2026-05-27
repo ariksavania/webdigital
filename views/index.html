@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premiumking - Digital Store Akun Premium</title>
+    <link rel="stylesheet" href="/css/style.css?v=3.5">
+    <script src="/config.js"></script>
+</head>
+<body class="home-page">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>Premiumking</h1>
+                <p>All Your Premium Needs</p>
+            </div>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="/products">Produk</a></li>
+                    <li><a href="#how-to">Cara Order</a></li>
+                </ul>
+
+                <div class="auth-links" aria-label="Akun">
+                    <a class="auth-link auth-link-register" href="/auth"><span class="auth-icon">●</span> Masuk Member</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-left">
+                <div class="hero-pill">SEMUA PRODUK</div>
+                <h1>PREMIUMKING</h1>
+                <p class="hero-tagline">Platform produk digital terpercaya. Transaksi otomatis 24 jam dengan harga kompetitif & garansi penuh.</p>
+
+                <div class="hero-buttons" style="margin-top:28px;">
+                    <a href="/products" id="heroProductBtn" class="btn btn-primary">Lihat Produk</a>
+                    <a href="#" id="heroWhatsappBtn" class="btn btn-secondary">Hubungi via WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="hero-features">
+                    <div class="feature">
+                        <div class="icon">
+                            <!-- Premium lightning SVG -->
+                            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="premium-icon">
+                                <defs>
+                                    <linearGradient id="g1" x1="0" x2="1">
+                                        <stop offset="0%" stop-color="#ffd166"/>
+                                        <stop offset="100%" stop-color="#ff7ab6"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" fill="url(#g1)" />
+                            </svg>
+                        </div>
+                        <h3>Proses Kilat</h3>
+                        <p>Akun dikirim instan dalam hitungan detik</p>
+                    </div>
+
+                    <div class="feature">
+                        <div class="icon">
+                            <!-- Premium lock SVG -->
+                            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="premium-icon">
+                                <defs>
+                                    <linearGradient id="g2" x1="0" x2="1">
+                                        <stop offset="0%" stop-color="#9be7ff"/>
+                                        <stop offset="100%" stop-color="#8b5cf6"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="4" y="10" width="16" height="10" rx="2" fill="url(#g2)" />
+                                <path d="M8 10V8a4 4 0 118 0v2" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <h3>100% Legal</h3>
+                        <p>Semua akun resmi dan terbayar</p>
+                    </div>
+
+                    <div class="feature">
+                        <div class="icon">
+                            <!-- Premium shield/check SVG -->
+                            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="premium-icon">
+                                <defs>
+                                    <linearGradient id="g3" x1="0" x2="1">
+                                        <stop offset="0%" stop-color="#7c3aed"/>
+                                        <stop offset="100%" stop-color="#06b6d4"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M12 2l7 4v6c0 5-3.6 8.2-7 10-3.4-1.8-7-5-7-10V6l7-4z" fill="url(#g3)" />
+                                <path d="M9.2 12.6l1.9 1.9 3.7-3.7" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <h3>Garansi Full</h3>
+                        <p>Dukungan teknis 24 jam</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2>Produk Pilihan Terbaik</h2>
+            <p class="section-subtitle">Koleksi akun premium dengan harga kompetitif untuk semua kebutuhan digital Anda</p>
+            <div id="productsList" class="products-grid">
+                <!-- Products akan dimuat dari API -->
+            </div>
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="/products" class="btn btn-primary">Lihat Semua Produk →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW TO ORDER -->
+    <section id="how-to" class="how-to-order">
+        <div class="container">
+            <h2>Cara Order Mudah</h2>
+            <p class="section-subtitle">Beli produk digital impianmu hanya dalam hitungan detik dengan sistem kami</p>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h3>Pilih Produk</h3>
+                    <p>Cari dan pilih layanan premium yang sesuai dengan kebutuhan digitalmu.</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h3>Isi Data Diri</h3>
+                    <p>Masukkan nomor WhatsApp aktif. Tanpa perlu daftar akun, langsung bisa belanja.</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h3>Bayar</h3>
+                    <p>Bayar via QRIS atau E-Wallet. Pembayaran terverifikasi otomatis tanpa konfirmasi manual.</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <h3>Terima Produk</h3>
+                    <p>Produk dikirim instan ke WhatsApp dan bisa dicek di halaman invoice kamu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIAL SECTION -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>Apa Kata Pelanggan Kami</h2>
+            <p class="testimonials-subtitle">Ribuan pelanggan puas telah merasakan manfaat layanan Premiumking</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">A</div>
+                        <div>
+                            <div class="testimonial-name">Andi Pratama</div>
+                            <div class="testimonial-info">Jakarta, Indonesia</div>
+                        </div>
+                    </div>
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Pelayanan cepat dan akun langsung aktif. Harga juga sangat terjangkau! Recommended untuk yang butuh akun premium dengan harga murah."</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">S</div>
+                        <div>
+                            <div class="testimonial-name">Siti Nurhaliza</div>
+                            <div class="testimonial-info">Bandung, Indonesia</div>
+                        </div>
+                    </div>
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Sudah menggunakan 6 bulan, tidak pernah ada masalah. Akun selalu aktif dan stabil. Customer service juga sangat responsif!"</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">B</div>
+                        <div>
+                            <div class="testimonial-name">Budi Santoso</div>
+                            <div class="testimonial-info">Surabaya, Indonesia</div>
+                        </div>
+                    </div>
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Proses otomatis 24 jam sangat membantu. Tidak perlu tunggu lama, langsung dapat akun. Terima kasih Premiumking!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <h2>Pertanyaan Umum</h2>
+            <div class="faq-items">
+                <div class="faq-item">
+                    <h3>Apakah akun yang dijual legal?</h3>
+                    <p>Tentu saja! Semua akun yang kami jual adalah 100% akun resmi yang dibayar langsung melalui penyedia layanan terkait.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Berapa lama proses pengirimannya?</h3>
+                    <p>Sistem kami bekerja 24 jam secara otomatis. Akun akan dikirim ke dashboard & WhatsApp kamu segera setelah pembayaran diverifikasi.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Ada garansi jika akun bermasalah?</h3>
+                    <p>Kami menjamin garansi penuh sesuai masa aktif yang dibeli. Admin standby membantu jika Anda mengalami kendala login.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Metode pembayaran apa saja yang tersedia?</h3>
+                    <p>Kami mendukung pembayaran via QRIS dan Saldo Web.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Bagaimana jika saya lupa order ID saya?</h3>
+                    <p>Anda bisa melacak pesanan lewat halaman <a href="/my-accounts">Akun Saya</a> atau hubungi admin jika perlu bantuan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Premiumking</h3>
+                    <p>Penyedia layanan produk digital dan akun premium terpercaya di Indonesia dengan sistem otomatis 24 jam.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Layanan Kami</h3>
+                    <ul>
+                        <li><a href="#products">Produk</a></li>
+                        <li><a href="/my-accounts">Akun Saya</a></li>
+                        <li><a href="#how-to">Cara Order</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Bantuan</h3>
+                    <ul>
+                        <li><a href="#" id="footerWhatsappBtn" target="_blank">Hubungi Admin</a></li>
+                        <li><a href="#faq">Pusat Bantuan</a></li>
+                        <li><a href="/terms">Syarat & Ketentuan</a></li>
+                        <li><a href="/privacy">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Premiumking. All rights reserved. Made with ❤️ in Indonesia</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CHECKOUT MODAL -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCheckout()">&times;</span>
+            <h2>Checkout</h2>
+            <div id="checkoutForm">
+                <div class="form-group">
+                    <label>Produk:</label>
+                    <input type="text" id="productName" disabled>
+                </div>
+                <div class="form-group price-row" style="display:flex; gap:12px; align-items:center;">
+                    <div style="flex:1;">
+                        <label>Total Harga:</label>
+                        <input type="text" id="productPrice" disabled>
+                    </div>
+                    <div style="width:180px; text-align:center;">
+                        <label>Jumlah:</label>
+                        <div style="display:flex; align-items:center; justify-content:center; gap:8px;">
+                            <button type="button" class="btn btn-secondary" onclick="decreaseQuantity()">-</button>
+                            <input type="number" id="orderQuantity" value="1" min="1" step="1" readonly>
+                            <button type="button" class="btn btn-secondary" onclick="increaseQuantity()">+</button>
+                        </div>
+                        <div><span id="orderStockInfo" style="font-size:13px; color:#64748b;">&nbsp;</span></div>
+                        <div class="qty-hint" style="margin-top:6px;font-size:12px;color:#64748b;">Gunakan tombol + / - untuk mengubah jumlah</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Nama Lengkap:</label>
+                    <input type="text" id="customerName" placeholder="Masukkan nama Anda" required>
+                </div>
+                <div class="form-group">
+                    <label>Nomor WhatsApp:</label>
+                    <input type="text" id="customerWhatsapp" placeholder="Contoh: 6282312345678" required>
+                </div>
+                <div class="form-group">
+                    <label>Email (opsional):</label>
+                    <input type="email" id="customerEmail" placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Metode Pembayaran:</label>
+                    <select id="paymentMethod" required>
+                        <option value="">Pilih metode pembayaran</option>
+                        <option value="QRIS">QRIS</option>
+                        <option value="Saldo Web">Saldo Web</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="submitOrder()">Lanjut ke Pembayaran</button>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize WhatsApp links from config
+        function initWhatsappLinks() {
+            const waNumber = window.CONFIG?.whatsappNumber || '6281366815408';
+            const heroBtn = document.getElementById('heroWhatsappBtn');
+            const footerBtn = document.getElementById('footerWhatsappBtn');
+            if (heroBtn) heroBtn.href = `https://wa.me/${waNumber}`;
+            if (footerBtn) footerBtn.href = `https://wa.me/${waNumber}`;
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initWhatsappLinks);
+        } else {
+            initWhatsappLinks();
+        }
+    </script>
+
+    <script src="/js/main.js?v=3.4"></script>
+</body>
+</html>

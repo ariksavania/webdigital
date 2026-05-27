@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Premiumking</title>
+    <link rel="stylesheet" href="/css/admin.css?v=3.0">
+</head>
+<body>
+    <div class="container-admin">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-logo">
+                <h2>👑 Premiumking Admin</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="dashboard" onclick="showTab('dashboard'); markActive(event)">
+                    <span>📊</span> Dashboard
+                </button>
+                <button class="nav-item" data-tab="accounts" onclick="showTab('accounts'); markActive(event)">
+                    <span>🔑</span> Manajemen Akun
+                </button>
+                <button class="nav-item" data-tab="orders" onclick="showTab('orders'); markActive(event)">
+                    <span>📦</span> Pesanan
+                </button>
+                <button class="nav-item" data-tab="deposits" onclick="showTab('deposits'); markActive(event)">
+                    <span>💳</span> Deposit
+                </button>
+                <button class="nav-item" data-tab="balance" onclick="showTab('balance'); markActive(event)">
+                    <span>💸</span> Kirim Saldo
+                </button>
+                <button class="nav-item" data-tab="products" onclick="showTab('products'); markActive(event)">
+                    <span>🛍️</span> Produk
+                </button>
+                <button class="nav-item" onclick="logout(); return false;">
+                    <span>🚪</span> Logout
+                </button>
+            </nav>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <!-- LOGIN PAGE -->
+            <div id="loginPage" class="admin-page">
+                <div class="login-box">
+                    <h2>Admin Login</h2>
+                    <div class="form-group">
+                        <label>Username:</label>
+                        <input type="text" id="adminUsername" placeholder="Masukkan username" onkeypress="if(event.key==='Enter') adminLogin()">
+                    </div>
+                    <div class="form-group">
+                        <label>Password:</label>
+                        <input type="password" id="adminPassword" placeholder="Masukkan password" onkeypress="if(event.key==='Enter') adminLogin()">
+                    </div>
+                    <button class="btn btn-primary" onclick="adminLogin()" style="width: 100%; margin-top: 10px;">Login</button>
+                </div>
+            </div>
+
+            <!-- DASHBOARD TAB -->
+            <div id="dashboard" class="admin-page" style="display: none;">
+                <h1>Dashboard</h1>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h3>Total Pesanan</h3>
+                        <p class="stat-number" id="totalOrders">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Revenue</h3>
+                        <p class="stat-number" id="totalRevenue">Rp 0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pesanan Pending</h3>
+                        <p class="stat-number" id="pendingOrders">0</p>
+                    </div>
+                </div>
+
+                <h2>Pesanan Terbaru</h2>
+                <div id="pendingOrdersList" style="margin-top: 20px;"></div>
+            </div>
+
+            <!-- ACCOUNTS TAB -->
+            <div id="accounts" class="admin-page" style="display: none;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                    <h1 style="margin-bottom: 0;">Manajemen Akun Premium</h1>
+                    <button class="btn btn-secondary" onclick="goToDashboard()" style="padding: 10px 14px;">← Kembali</button>
+                </div>
+                
+                <div style="background: #f0fdf4; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #10b981;">
+                    <p><strong>ℹ️ Info:</strong> Kelola stok akun premium untuk setiap produk. Akun akan otomatis diberikan ke customer setelah pembayaran dikonfirmasi.</p>
+                </div>
+
+                <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #e5e7eb;">
+                    <h3>Tambah Akun Baru</h3>
+                    <div class="form-group">
+                        <label>Pilih Produk:</label>
+                        <select id="accountProductSelect" onchange="updateAccountForm()">
+                            <option value="">-- Pilih Produk --</option>
+                        </select>
+                    </div>
+
+                    <div id="accountForm" style="display: none;">
+                        <div style="margin-top: 15px; padding: 15px; background: #f9fafb; border-radius: 6px;">
+                            <p style="margin-bottom: 10px; font-size: 13px; color: #666;"><strong>📋 Cara input:</strong></p>
+                            <p style="margin-bottom: 10px; font-size: 13px; color: #666;">Setiap submit akan <strong>mengganti stok tersedia</strong> untuk produk ini. Isi satu akun per baris dengan format:</p>
+                            <code style="background: white; padding: 5px; border-radius: 4px; font-size: 12px;">email:password</code>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 15px;">
+                            <label>Data Akun (Satu akun per baris):</label>
+                            <textarea id="accountsTextarea" placeholder="Contoh:\nuser1@example.com:password123&#10;user2@example.com:password456"
+                            rows="8" style="font-family: monospace; font-size: 12px;"></textarea>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="addMultipleAccounts()" style="margin-right: 10px;">✓ Tambah Akun</button>
+                        <span id="accountFormStatus" style="font-size: 13px; color: #666;"></span>
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #e5e7eb;">
+                    <h3>Daftar Akun</h3>
+                    <div id="accountsList" style="margin-top: 15px;">
+                        <p style="color: #999; text-align: center;">Pilih produk untuk melihat akun</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ORDERS TAB -->
+            <div id="orders" class="admin-page" style="display: none;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                    <h1 style="margin-bottom: 0;">Manajemen Pesanan</h1>
+                    <button class="btn btn-secondary" onclick="goToDashboard()" style="padding: 10px 14px;">← Kembali</button>
+                </div>
+                <div class="orders-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Produk</th>
+                                <th>Total</th>
+                                <th>Status Pembayaran</th>
+                                <th>Status Pesanan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <tr><td colspan="7">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- DEPOSITS TAB -->
+            <div id="deposits" class="admin-page" style="display: none;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                    <h1 style="margin-bottom: 0;">Manajemen Deposit</h1>
+                    <button class="btn btn-secondary" onclick="goToDashboard()" style="padding: 10px 14px;">← Kembali</button>
+                </div>
+
+                <div style="background: #f0fdf4; padding: 15px; border-radius: 8px; margin: 18px 0; border-left: 4px solid #10b981;">
+                    <p><strong>ℹ️ Info:</strong> Deposit customer via QRIS bersifat <strong>otomatis</strong>. Saldo user akan bertambah otomatis setelah pembayaran terdeteksi gateway.</p>
+                </div>
+
+                <div class="orders-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>User</th>
+                                <th>Reference</th>
+                                <th>Metode</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Tanggal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="depositsTableBody">
+                            <tr><td colspan="8">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- BALANCE TAB -->
+            <div id="balance" class="admin-page" style="display: none;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                    <h1 style="margin-bottom: 0;">Kirim Saldo Instan</h1>
+                    <button class="btn btn-secondary" onclick="goToDashboard()" style="padding: 10px 14px;">← Kembali</button>
+                </div>
+
+                <div style="background: #f0fdf4; padding: 15px; border-radius: 8px; margin: 18px 0; border-left: 4px solid #10b981;">
+                    <p><strong>ℹ️ Info:</strong> Masukkan username dan jumlah saldo. Saldo akan langsung ditambahkan ke akun pengguna.</p>
+                </div>
+
+                <div style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #e5e7eb; max-width: 520px;">
+                    <div class="form-group">
+                        <label>Username Pengguna</label>
+                        <input type="text" id="balanceUsername" placeholder="contoh: premiumuser">
+                    </div>
+                    <div class="form-group">
+                        <label>Jumlah Saldo (Rp)</label>
+                        <input type="number" id="balanceAmount" placeholder="contoh: 50000" min="1000">
+                    </div>
+                    <div class="form-group">
+                        <label>Catatan (opsional)</label>
+                        <textarea id="balanceNotes" rows="3" placeholder="contoh: bonus loyalitas"></textarea>
+                    </div>
+                    <button class="btn btn-primary" onclick="sendBalanceToUser()">Kirim Saldo</button>
+                    <div id="balanceMessage" style="margin-top: 12px; font-size: 13px; color: #6b7280;"></div>
+                </div>
+            </div>
+
+            <!-- PRODUCTS TAB -->
+            <div id="products" class="admin-page" style="display: none;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                    <h1 style="margin-bottom: 0;">Manajemen Produk</h1>
+                    <button class="btn btn-secondary" onclick="goToDashboard()" style="padding: 10px 14px;">← Kembali</button>
+                </div>
+                <button class="btn btn-primary" onclick="showAddProductForm()" style="margin-bottom: 20px;">+ Tambah Produk</button>
+                
+                <div id="addProductForm" style="display: none; background: var(--light); padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                    <h3>Tambah Produk Baru</h3>
+                    <div class="form-group">
+                        <label>Nama Produk:</label>
+                        <input type="text" id="newProductName" placeholder="Masukkan nama produk">
+                    </div>
+                    <div class="form-group">
+                        <label>Gambar Produk (opsional):</label>
+                           <div id="newProductImageDrop" class="image-dropzone">
+                               <div class="image-dropzone-hint">Drag & drop gambar di sini, atau pilih file</div>
+                            <input type="file" id="newProductImageFile" accept="image/png,image/jpeg,image/webp" style="width: 100%;" />
+                               <div id="newProductImageStatus" class="image-upload-status"></div>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <label style="display: block; margin-bottom: 8px;">Image URL (auto-terisi setelah upload / opsional manual):</label>
+                            <input type="text" id="newProductImage" placeholder="Contoh: /img/products/xxx.png">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Deskripsi:</label>
+                        <textarea id="newProductDesc" placeholder="Masukkan deskripsi produk" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori:</label>
+                        <select id="newProductCategory">
+                            <option value="Produk Digital">Produk Digital</option>
+                            <option value="Char Pointblank">Char Pointblank</option>
+                            <option value="Source Code">Source Code</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Harga:</label>
+                        <input type="number" id="newProductPrice" placeholder="Masukkan harga (Rp)">
+                    </div>
+                    <div class="form-group">
+                        <label>Stok:</label>
+                        <input type="number" id="newProductStock" placeholder="Masukkan stok" value="999">
+                    </div>
+                    <button class="btn btn-primary" onclick="addProduct()">Tambah Produk</button>
+                    <button class="btn btn-secondary" onclick="hideAddProductForm()" style="margin-left: 10px;">Batal</button>
+                </div>
+
+                <div id="editProductForm" style="display: none; background: #fff3cd; padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #ffc107;">
+                    <h3>Edit Produk</h3>
+                    <input type="hidden" id="editProductId">
+                    <div class="form-group">
+                        <label>Nama Produk:</label>
+                        <input type="text" id="editProductName" placeholder="Masukkan nama produk">
+                    </div>
+                    <div class="form-group">
+                        <label>Gambar Produk (opsional):</label>
+                           <div id="editProductImageDrop" class="image-dropzone">
+                               <div class="image-dropzone-hint">Drag & drop gambar di sini, atau pilih file</div>
+                            <input type="file" id="editProductImageFile" accept="image/png,image/jpeg,image/webp" style="width: 100%;" />
+                               <div id="editProductImageStatus" class="image-upload-status"></div>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <label style="display: block; margin-bottom: 8px;">Image URL (auto-terisi setelah upload / opsional manual):</label>
+                            <input type="text" id="editProductImage" placeholder="Contoh: /img/products/xxx.png">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Deskripsi:</label>
+                        <textarea id="editProductDesc" placeholder="Masukkan deskripsi produk" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori:</label>
+                        <select id="editProductCategory">
+                            <option value="Produk Digital">Produk Digital</option>
+                            <option value="Char Pointblank">Char Pointblank</option>
+                            <option value="Source Code">Source Code</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Harga:</label>
+                        <input type="number" id="editProductPrice" placeholder="Masukkan harga (Rp)">
+                    </div>
+                    <div class="form-group">
+                        <label>Stok Produk:</label>
+                        <input type="number" id="editProductStock" placeholder="Masukkan stok" value="999">
+                        <small style="color: #666;">Atur jumlah stok tersedia.</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Terjual (jumlah yang sudah terjual):</label>
+                        <input type="number" id="editProductSold" placeholder="Masukkan jumlah terjual" value="0" min="0">
+                        <small style="color: #666;">Angka ini adalah total terjual historis. Ketika customer membeli, angka ini akan bertambah otomatis.</small>
+                    </div>
+                    <button class="btn btn-primary" onclick="saveEditProduct()">Simpan Perubahan</button>
+                    <button class="btn btn-secondary" onclick="hideEditProductForm()" style="margin-left: 10px;">Batal</button>
+                </div>
+
+                <div class="products-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Kategori</th>
+                                <th>Harga</th>
+                                <th>Stok</th>
+                                <th>Terjual</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <tr><td colspan="7">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/admin.js?v=3.4"></script>
+</body>
+</html>

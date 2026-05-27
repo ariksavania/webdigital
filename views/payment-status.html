@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Status Pembayaran - Premiumking</title>
+    <link rel="stylesheet" href="/css/style.css?v=3.5">
+    <style>
+        body { font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background: linear-gradient(135deg,#7c3aed 0%,#06b6d4 100%); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+        .card { background:white; padding:28px; border-radius:14px; max-width:720px; width:100%; box-shadow:0 20px 60px rgba(2,6,23,0.12); }
+        .center { text-align:center }
+        .small { color:#64748b; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div id="content">
+            <div class="center">
+                <h2 id="statusTitle">Menunggu Pembayaran</h2>
+                <p id="statusMessage" class="small">Kami sedang menunggu konfirmasi pembayaran. Halaman ini akan otomatis memperbarui.</p>
+                <div id="loader" style="margin:22px 0;display:flex;justify-content:center;"><div style="width:40px;height:40px;border:4px solid #eef2ff;border-top-color:#7c3aed;border-radius:50%;animation:spin .9s linear infinite"></div></div>
+                <div style="display:flex;gap:10px;justify-content:center;margin-top:8px;">
+                    <a id="backBtn" class="btn btn-secondary" href="/">← Kembali ke Beranda</a>
+                    <a id="accountsBtn" class="btn btn-primary" href="#" style="display:none;">📦 Lihat Akun Saya</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function getOrderId(){ const path = location.pathname; return path.split('/').pop(); }
+        const orderId = getOrderId();
+        let checks = 0; const maxChecks = 120; // ~10 minutes
+
+        async function check() {
+            try {
+                const res = await fetch('/api/orders/' + encodeURIComponent(orderId));
+                if (!res.ok) throw new Error('Order not found');
+                const o = await res.json();
+                document.getElementById('statusMessage').textContent = `Order: ${o.id} — Status pembayaran: ${o.payment_status || 'unknown'}`;
+
+                const status = (o.payment_status || '').toLowerCase();
+                if (status === 'confirmed' || status === 'paid') {
+                    showSuccess(o);
+                    return;
+                }
+            } catch (err) {
+                console.error(err);
+            }
+            checks++; if (checks >= maxChecks) { document.getElementById('statusMessage').textContent = 'Waktu tunggu berakhir. Jika Anda sudah membayar, hubungi admin.'; document.getElementById('loader').style.display='none'; return; }
+            setTimeout(check, 3000);
+        }
+
+        function showSuccess(order) {
+            document.getElementById('statusTitle').textContent = 'Pembayaran Terkonfirmasi!';
+            document.getElementById('statusMessage').textContent = 'Pembayaran Anda telah dikonfirmasi. Anda akan diarahkan ke halaman Akun Saya untuk melihat hasil.';
+            document.getElementById('loader').style.display='none';
+            const accountsBtn = document.getElementById('accountsBtn');
+            const base = 'https://web.premiumking.cloud/my-accounts';
+            const target = order.customer_email ? base + '?email=' + encodeURIComponent(order.customer_email) : base;
+            accountsBtn.href = target; accountsBtn.style.display='inline-flex';
+            setTimeout(()=>{ location.href = target; }, 1600);
+        }
+
+        window.addEventListener('DOMContentLoaded', ()=>{ if (!orderId) { document.getElementById('statusMessage').textContent='Order ID tidak ditemukan'; document.getElementById('loader').style.display='none'; return; } check(); });
+    </script>
+</body>
+</html>

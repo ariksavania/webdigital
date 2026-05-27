@@ -1,0 +1,137 @@
+TUTORKING - PANDUAN PRAKTIS PAKAI SOURCE CODE PREMIUMKING
+==========================================================
+
+Tujuan:
+File ini untuk siapa saja yang ingin menjalankan source code Premiumking dari nol
+sampai bisa menerima pembayaran QRIS dengan Pakasir secara sukses.
+
+
+1) HAL YANG WAJIB DISIAPKAN
+---------------------------
+1. Domain aktif (contoh: https://domain-kamu.com)
+2. Server/VPS/hosting yang support Node.js
+3. Node.js + npm
+4. Akun Pakasir (wajib untuk QRIS)
+5. API Key Pakasir + Project/Merchant ID Pakasir
+6. SSL/HTTPS aktif di domain production
+7. Akses admin untuk dashboard Premiumking
+
+
+2) FILE ENV YANG HARUS DIISI
+----------------------------
+Isi file .env dengan benar:
+
+PORT=3000
+NODE_ENV=development
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=GANTI_PASSWORD_KUAT
+WHATSAPP_NUMBER=628xxxxxxxxxx
+
+PAKASIR_API_KEY=ISI_API_KEY_PAKASIR
+PAKASIR_MERCHANT_ID=ISI_PROJECT_SLUG_PAKASIR
+PAKASIR_BASE_URL=https://app.pakasir.com
+PUBLIC_BASE_URL=https://domain-kamu.com
+PAKASIR_WEBHOOK_TOKEN=
+
+Catatan:
+- PUBLIC_BASE_URL harus domain production yang dipakai user.
+- Jangan share file .env ke publik.
+
+
+3) INSTALL DAN JALANKAN
+-----------------------
+1. npm install
+2. npm start
+
+Jika sukses, server berjalan di port sesuai .env.
+
+
+4) KONFIGURASI WEBHOOK PAKASIR
+------------------------------
+Masuk dashboard Pakasir, set callback/webhook ke:
+
+Tanpa token:
+https://domain-kamu.com/api/webhooks/pakasir
+
+Dengan token (lebih aman):
+https://domain-kamu.com/api/webhooks/pakasir?token=TOKEN_RAHASIA
+
+Jika pakai token, isi juga PAKASIR_WEBHOOK_TOKEN di .env.
+
+
+5) TEST WAJIB SETELAH DEPLOY
+----------------------------
+Lakukan 1 transaksi test QRIS:
+
+1. Buat order dari halaman produk
+2. Pilih metode QRIS
+3. Pastikan QR tampil
+4. Lakukan pembayaran test
+5. Cek status order berubah ke confirmed
+6. Cek akun terkirim ke user (my-accounts/dashboard)
+
+Kalau langkah 5 gagal:
+- cek webhook URL
+- cek API key
+- cek log server
+
+
+6) ALUR OPERASIONAL HARIAN
+--------------------------
+ADMIN:
+- Login admin
+- Tambah/kelola stok akun
+- Pantau order baru
+- Monitor deposit user
+
+CUSTOMER:
+- Pilih produk
+- Checkout
+- Bayar via QRIS
+- Tunggu status sukses
+- Ambil akun dari website
+
+
+7) CHECKLIST GO-LIVE
+--------------------
+[ ] Domain aktif
+[ ] HTTPS aktif
+[ ] Env production benar
+[ ] Pakasir key valid
+[ ] Webhook aktif
+[ ] Test transaksi sukses
+[ ] Password admin bukan default
+[ ] Backup database aktif
+
+
+8) TROUBLESHOOTING CEPAT
+------------------------
+Masalah: QRIS tidak muncul
+Solusi:
+- Cek PAKASIR_API_KEY, PAKASIR_MERCHANT_ID
+- Cek koneksi server ke app.pakasir.com
+
+Masalah: Sudah bayar tapi status pending
+Solusi:
+- Cek webhook Pakasir
+- Cek endpoint status QRIS
+- Cek log error di server
+
+Masalah: URL redirect salah
+Solusi:
+- Cek PUBLIC_BASE_URL
+- Restart app setelah edit .env
+
+
+9) SARAN KEAMANAN
+-----------------
+- Jangan commit .env
+- Rotasi API key berkala
+- Gunakan password admin kuat
+- Batasi akses endpoint admin
+- Backup database rutin
+
+
+Selesai.
+Jika semua langkah di atas dilakukan, source code siap dipakai tim lain
+dengan setup yang jelas dan repeatable.

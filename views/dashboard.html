@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Premiumking</title>
+    <script src="/config.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            color: #1f2937;
+        }
+
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h1 {
+            font-size: 22px;
+            background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .user-info {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .user-info strong {
+            color: #1f2937;
+        }
+
+        .logout-btn {
+            padding: 8px 16px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .products-btn {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .products-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.25);
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #6b7280;
+            font-size: 15px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            color: #7c3aed;
+        }
+
+        .tab-btn.active {
+            color: #7c3aed;
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #7c3aed;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: #7c3aed;
+            box-shadow: 0 8px 16px rgba(124, 58, 237, 0.1);
+        }
+
+        .card-label {
+            font-size: 13px;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .card-value {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f9fafb;
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #6b7280;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-failed {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #9ca3af;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .deposit-form {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #1f2937;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .success-message {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #ef4444;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: #7c3aed;
+        }
+
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #e5e7eb;
+            border-top-color: #7c3aed;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .tab-btn {
+                padding: 10px 15px;
+                font-size: 13px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            td, th {
+                padding: 12px;
+            }
+
+            .navbar-content {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="navbar-content">
+            <h1>👑 Premiumking</h1>
+            <div class="navbar-actions">
+                <div class="user-info">
+                    Welcome, <strong id="usernameDisplay">User</strong>
+                </div>
+                <a class="products-btn" href="/products">Lihat Produk</a>
+                <button class="logout-btn" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('profile', event)">📊 Profile</button>
+            <button class="tab-btn" onclick="switchTab('purchases', event)">💎 Purchase History</button>
+            <button class="tab-btn" onclick="switchTab('deposit', event)">💳 Deposit</button>
+        </div>
+
+        <!-- PROFILE TAB -->
+        <div class="tab-content active" id="profileTab">
+            <div class="grid">
+                <div class="card">
+                    <div class="card-label">💰 Account Balance</div>
+                    <div class="card-value" id="balanceDisplay">Rp 0</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">📦 Total Products</div>
+                    <div class="card-value" id="totalProductsDisplay">0</div>
+                </div>
+                <div class="card">
+                    <div class="card-label">💵 Total Spending</div>
+                    <div class="card-value" id="totalSpendingDisplay">Rp 0</div>
+                </div>
+            </div>
+
+            <div class="card" style="max-width: 500px;">
+                <h3 style="margin-bottom: 20px; color: #1f2937;">Profile Information</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <div class="card-label">Username</div>
+                        <p id="usernameValue" style="font-weight: 600; color: #1f2937;">-</p>
+                    </div>
+                    <div>
+                        <div class="card-label">Email</div>
+                        <p id="emailValue" style="font-weight: 600; color: #1f2937;">-</p>
+                    </div>
+                    <div>
+                        <div class="card-label">Joined Date</div>
+                        <p id="joinedValue" style="font-weight: 600; color: #1f2937;">-</p>
+                    </div>
+                    <div>
+                        <div class="card-label">Account Status</div>
+                        <p style="font-weight: 600; color: #10b981;">✓ Active</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PURCHASES TAB -->
+        <div class="tab-content" id="purchasesTab">
+            <div id="purchasesError" class="message error-message"></div>
+            
+            <div class="table-container">
+                <table id="purchasesTable">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Payment Status</th>
+                            <th>Date</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="purchasesList">
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="purchasesEmpty" class="empty-state">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <p>Belum ada riwayat pembelian</p>
+                <p style="font-size: 13px;">Mulai belanja sekarang!</p>
+            </div>
+        </div>
+
+        <!-- DEPOSIT TAB -->
+        <div class="tab-content" id="depositTab">
+            <div class="deposit-form">
+                <h3 style="margin-bottom: 20px; color: #1f2937;">Request Deposit</h3>
+                
+                <div id="depositError" class="message error-message"></div>
+                <div id="depositSuccess" class="message success-message"></div>
+
+                <div class="form-group">
+                    <label>Jumlah Deposit (Rp)</label>
+                    <input type="number" id="depositAmount" placeholder="Contoh: 100000" min="1000" />
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select id="paymentMethod">
+                        <option value="QRIS">QRIS</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" id="submitDepositBtn" onclick="handleDepositRequest()" style="width: 100%;">
+                    Buat QRIS Deposit
+                </button>
+            </div>
+
+            <h3 style="margin-top: 40px; margin-bottom: 20px; color: #1f2937;">Riwayat Deposit</h3>
+            
+            <div id="depositsError" class="message error-message"></div>
+
+            <div class="table-container">
+                <table id="depositsTable">
+                    <thead>
+                        <tr>
+                            <th>Reference Code</th>
+                            <th>Amount</th>
+                            <th>Payment Method</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="depositsList">
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="depositsEmpty" class="empty-state">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <p>Belum ada riwayat deposit</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let activeDepositPoller = null;
+
+        // Check if user is logged in
+        window.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                window.location.href = '/auth';
+                return;
+            }
+
+            const username = localStorage.getItem('username');
+            document.getElementById('usernameDisplay').textContent = username || 'User';
+
+            // Load profile data
+            loadProfile();
+            loadPurchases();
+            loadDeposits();
+        });
+
+        // Switch tabs
+        function switchTab(tab, evt) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+
+            // Show active tab
+            document.getElementById(tab + 'Tab').classList.add('active');
+            const activeButton = evt?.currentTarget || evt?.target;
+            if (activeButton && activeButton.classList) {
+                activeButton.classList.add('active');
+            }
+        }
+
+        // Load profile
+        async function loadProfile() {
+            try {
+                const response = await fetch('/api/user/profile', {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    }
+                });
+
+                if (!response.ok) {
+                    if (response.status === 401) {
+                        localStorage.removeItem('authToken');
+                        window.location.href = '/auth';
+                    }
+                    return;
+                }
+
+                const data = await response.json();
+
+                document.getElementById('usernameValue').textContent = data.username;
+                document.getElementById('emailValue').textContent = data.email;
+                document.getElementById('balanceDisplay').textContent = formatCurrency(data.balance);
+                document.getElementById('joinedValue').textContent = new Date(data.created_at).toLocaleDateString('id-ID', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+
+            } catch (error) {
+                console.error('Error loading profile:', error);
+            }
+        }
+
+        // Load purchases
+        async function loadPurchases() {
+            try {
+                const errorEl = document.getElementById('purchasesError');
+                errorEl.classList.remove('show');
+                errorEl.textContent = '';
+
+                const response = await fetch('/api/user/purchases', {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    }
+                });
+
+                if (!response.ok) {
+                    errorEl.textContent = 'Gagal memuat riwayat pembelian';
+                    errorEl.classList.add('show');
+                    return;
+                }
+
+                const payload = await response.json();
+                const purchases = Array.isArray(payload)
+                    ? payload
+                    : (payload?.purchases || payload?.data || []);
+
+                if (purchases.length === 0) {
+                    document.getElementById('purchasesTable').style.display = 'none';
+                    document.getElementById('purchasesEmpty').style.display = 'block';
+                } else {
+                    document.getElementById('purchasesTable').style.display = 'table';
+                    document.getElementById('purchasesEmpty').style.display = 'none';
+
+                    let totalProducts = 0;
+                    let totalSpending = 0;
+
+                    const html = purchases.map(purchase => {
+                        totalProducts += purchase.quantity || 1;
+                        totalSpending += purchase.total_price || 0;
+
+                        const rawPaymentStatus = (purchase.payment_status || '').toString().toLowerCase();
+                        const isPaid = rawPaymentStatus === 'confirmed' || rawPaymentStatus === 'verified' || rawPaymentStatus === 'paid' || rawPaymentStatus === 'success';
+                        const isFailed = rawPaymentStatus === 'failed' || rawPaymentStatus === 'canceled' || rawPaymentStatus === 'cancelled' || rawPaymentStatus === 'expire' || rawPaymentStatus === 'expired';
+                        const badgeClass = isPaid ? 'badge-success' : (isFailed ? 'badge-failed' : 'badge-pending');
+                        const badgeText = isPaid ? '✓ Confirmed' : (isFailed ? '✗ Failed' : '⏳ Pending');
+
+                        const viewLink = isPaid ? '/my-accounts' : `/payment/status/${encodeURIComponent(purchase.id)}`;
+                        const btnHtml = `<a href="${viewLink}" class="btn" style="padding:6px 10px; background: #7c3aed; color:#fff; border-radius:6px; text-decoration:none; font-size:13px;">Lihat Akun</a>`;
+
+                        return `
+                            <tr>
+                                <td>${purchase.product_name}</td>
+                                <td>${purchase.quantity}</td>
+                                <td>${formatCurrency(purchase.total_price)}</td>
+                                <td>
+                                    <span class="badge ${badgeClass}">
+                                        ${badgeText}
+                                    </span>
+                                </td>
+                                <td>${new Date(purchase.created_at).toLocaleDateString('id-ID')}</td>
+                                <td>${btnHtml}</td>
+                            </tr>
+                        `;
+                    }).join('');
+
+                    document.getElementById('purchasesList').innerHTML = html;
+                    document.getElementById('totalProductsDisplay').textContent = totalProducts;
+                    document.getElementById('totalSpendingDisplay').textContent = formatCurrency(totalSpending);
+                }
+
+            } catch (error) {
+                console.error('Error loading purchases:', error);
+                const errorEl = document.getElementById('purchasesError');
+                errorEl.textContent = 'Error: ' + error.message;
+                errorEl.classList.add('show');
+            }
+        }
+
+        // Load deposits
+        async function loadDeposits() {
+            try {
+                const errorEl = document.getElementById('depositsError');
+                errorEl.classList.remove('show');
+                errorEl.textContent = '';
+
+                const response = await fetch('/api/deposits', {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    }
+                });
+
+                if (!response.ok) {
+                    errorEl.textContent = 'Gagal memuat riwayat deposit';
+                    errorEl.classList.add('show');
+                    return;
+                }
+
+                const payload = await response.json();
+                const deposits = Array.isArray(payload)
+                    ? payload
+                    : (payload?.deposits || payload?.data || []);
+
+                if (deposits.length === 0) {
+                    document.getElementById('depositsTable').style.display = 'none';
+                    document.getElementById('depositsEmpty').style.display = 'block';
+                } else {
+                    document.getElementById('depositsTable').style.display = 'table';
+                    document.getElementById('depositsEmpty').style.display = 'none';
+
+                    const html = deposits.map(deposit => {
+                        const rawStatus = (deposit.status || '').toString().toLowerCase();
+                        const isConfirmed = rawStatus === 'confirmed' || rawStatus === 'success' || rawStatus === 'verified';
+                        const isFailed = rawStatus === 'failed' || rawStatus === 'expired' || rawStatus === 'cancelled' || rawStatus === 'canceled';
+                        return `
+                            <tr>
+                                <td><code>${deposit.reference_code}</code></td>
+                                <td>${formatCurrency(deposit.amount)}</td>
+                                <td>${deposit.payment_method || 'transfer'}</td>
+                                <td>
+                                    <span class="badge ${isConfirmed ? 'badge-success' : (isFailed ? 'badge-failed' : 'badge-pending')}" >
+                                        ${isConfirmed ? '✓ Confirmed' : (isFailed ? '✗ Failed' : '⏳ Pending')}
+                                    </span>
+                                </td>
+                                <td>${new Date(deposit.created_at).toLocaleDateString('id-ID')}</td>
+                            </tr>
+                        `;
+                    }).join('');
+
+                    document.getElementById('depositsList').innerHTML = html;
+                }
+
+            } catch (error) {
+                console.error('Error loading deposits:', error);
+                const errorEl = document.getElementById('depositsError');
+                errorEl.textContent = 'Error: ' + error.message;
+                errorEl.classList.add('show');
+            }
+        }
+
+        // Handle deposit request
+        async function handleDepositRequest() {
+            const amount = document.getElementById('depositAmount').value.trim();
+            const paymentMethod = 'QRIS';
+            const btn = document.getElementById('submitDepositBtn');
+            const errorEl = document.getElementById('depositError');
+            const successEl = document.getElementById('depositSuccess');
+
+            errorEl.classList.remove('show');
+            successEl.classList.remove('show');
+
+            if (!amount || amount <= 0) {
+                errorEl.textContent = 'Jumlah deposit harus diisi';
+                errorEl.classList.add('show');
+                return;
+            }
+
+            if (amount < 1000) {
+                errorEl.textContent = 'Jumlah deposit minimal Rp 1.000';
+                errorEl.classList.add('show');
+                return;
+            }
+
+            btn.disabled = true;
+
+            try {
+                const response = await fetch('/api/deposits', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    },
+                    body: JSON.stringify({ amount: parseInt(amount), payment_method: paymentMethod })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    errorEl.textContent = data.error || 'Deposit request gagal';
+                    errorEl.classList.add('show');
+                    btn.disabled = false;
+                    return;
+                }
+
+                const formattedAmount = formatCurrency(parseInt(amount, 10));
+                const safeReference = escapeHtml(data.reference_code || '-');
+                const safeQrCode = escapeHtml(data.qrCode || '');
+                const safePaymentUrl = escapeHtml(data.paymentUrl || '');
+                const expiryText = data.expiryTime
+                    ? new Date(data.expiryTime).toLocaleTimeString('id-ID')
+                    : '-';
+
+                successEl.innerHTML = `
+                    ✓ QRIS deposit berhasil dibuat!<br>
+                    <div style="margin-top: 6px;">
+                        Reference Code: <code>${safeReference}</code>
+                    </div>
+                    <div style="margin-top: 6px;">
+                        Jumlah: <strong>${formattedAmount}</strong>
+                    </div>
+                    <div style="margin-top: 6px;">
+                        Berlaku hingga: <strong>${expiryText}</strong>
+                    </div>
+                    <div style="margin-top: 12px; text-align: center;">
+                        ${safeQrCode ? `<img src="${safeQrCode}" alt="QRIS Deposit" style="max-width: 280px; width: 100%; border-radius: 8px; border: 1px solid #d1d5db; padding: 8px; background: white;" />` : ''}
+                    </div>
+                    ${safePaymentUrl ? `<div style="margin-top: 10px;"><a class="btn btn-secondary" href="${safePaymentUrl}" target="_blank" rel="noopener" style="display: inline-block; padding: 10px 12px;">Buka Link Pembayaran</a></div>` : ''}
+                    <div style="margin-top: 6px; font-size: 13px; opacity: 0.9;">
+                        Scan QRIS di atas. Setelah pembayaran terdeteksi, saldo akan otomatis masuk tanpa konfirmasi admin.
+                    </div>
+                    <div id="depositStatusHint" style="margin-top: 8px; font-size: 13px; color: #92400e;">
+                        ⏳ Menunggu pembayaran terdeteksi...
+                    </div>
+                `;
+                successEl.classList.add('show');
+
+                document.getElementById('depositAmount').value = '';
+                btn.disabled = false;
+
+                if (data.reference_code) {
+                    startDepositStatusPolling(data.reference_code);
+                }
+
+                loadDeposits();
+
+            } catch (error) {
+                errorEl.textContent = 'Error: ' + error.message;
+                errorEl.classList.add('show');
+                btn.disabled = false;
+            }
+        }
+
+        function startDepositStatusPolling(referenceCode) {
+            if (activeDepositPoller) {
+                clearInterval(activeDepositPoller);
+                activeDepositPoller = null;
+            }
+
+            let attempts = 0;
+            const maxAttempts = 60;
+
+            const tick = async () => {
+                attempts += 1;
+                try {
+                    const response = await fetch(`/api/deposits/${encodeURIComponent(referenceCode)}/status`, {
+                        headers: {
+                            'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                        }
+                    });
+
+                    if (!response.ok) {
+                        if (attempts >= maxAttempts && activeDepositPoller) {
+                            clearInterval(activeDepositPoller);
+                            activeDepositPoller = null;
+                        }
+                        return;
+                    }
+
+                    const data = await response.json();
+                    const status = (data.status || '').toLowerCase();
+                    const hintEl = document.getElementById('depositStatusHint');
+
+                    if (status === 'confirmed' || status === 'success') {
+                        if (hintEl) {
+                            hintEl.textContent = '✅ Pembayaran terkonfirmasi otomatis. Saldo sudah ditambahkan.';
+                            hintEl.style.color = '#065f46';
+                        }
+                        if (activeDepositPoller) {
+                            clearInterval(activeDepositPoller);
+                            activeDepositPoller = null;
+                        }
+                        loadProfile();
+                        loadDeposits();
+                        return;
+                    }
+
+                    if (status === 'failed' || status === 'expired') {
+                        if (hintEl) {
+                            hintEl.textContent = '❌ Deposit gagal atau kadaluarsa. Silakan buat QRIS baru.';
+                            hintEl.style.color = '#991b1b';
+                        }
+                        if (activeDepositPoller) {
+                            clearInterval(activeDepositPoller);
+                            activeDepositPoller = null;
+                        }
+                        loadDeposits();
+                        return;
+                    }
+
+                    if (attempts >= maxAttempts && activeDepositPoller) {
+                        clearInterval(activeDepositPoller);
+                        activeDepositPoller = null;
+                        if (hintEl) {
+                            hintEl.textContent = '⏱️ Status belum berubah. Buka tab riwayat deposit untuk cek update terbaru.';
+                            hintEl.style.color = '#92400e';
+                        }
+                    }
+                } catch (error) {
+                    if (attempts >= maxAttempts && activeDepositPoller) {
+                        clearInterval(activeDepositPoller);
+                        activeDepositPoller = null;
+                    }
+                }
+            };
+
+            tick();
+            activeDepositPoller = setInterval(tick, 5000);
+        }
+
+        // Format currency
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(value);
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // Logout
+        function handleLogout() {
+            if (confirm('Yakin ingin logout?')) {
+                localStorage.removeItem('authToken');
+                localStorage.removeItem('userId');
+                localStorage.removeItem('username');
+                window.location.href = '/';
+            }
+        }
+
+        // Auto-refresh data every 30 seconds
+        setInterval(() => {
+            loadProfile();
+            loadDeposits();
+        }, 30000);
+    </script>
+</body>
+</html>

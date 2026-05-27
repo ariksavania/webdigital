@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FULL FLOW TEST - Premiumking</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        .card { background: white; padding: 30px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        h1 { color: #1f2937; margin-bottom: 10px; }
+        .subtitle { color: #6b7280; margin-bottom: 20px; font-size: 14px; }
+        .step { background: #f3f4f6; padding: 15px; margin-bottom: 15px; border-radius: 8px; border-left: 4px solid #7c3aed; }
+        .step-title { font-weight: 600; color: #1f2937; margin-bottom: 8px; }
+        .step-content { font-size: 14px; color: #4b5563; }
+        .btn { background: #7c3aed; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: 600; margin-right: 10px; margin-top: 10px; }
+        .btn:hover { background: #6d28d9; }
+        .btn-secondary { background: #e5e7eb; color: #1f2937; }
+        .btn-secondary:hover { background: #d1d5db; }
+        .result { padding: 15px; border-radius: 6px; margin-top: 15px; font-size: 14px; }
+        .result.success { background: #d1fae5; color: #065f46; border-left: 4px solid #10b981; }
+        .result.error { background: #fee2e2; color: #991b1b; border-left: 4px solid #dc2626; }
+        .result.info { background: #dbeafe; color: #0c4a6e; border-left: 4px solid #0284c7; }
+        .loading { opacity: 0.6; pointer-events: none; }
+        .loader { display: inline-block; width: 16px; height: 16px; border: 2px solid #ccc; border-top: 2px solid #7c3aed; border-radius: 50%; animation: spin 0.6s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 13px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+        th { background: #f9fafb; font-weight: 600; }
+        code { background: #f3f4f6; padding: 2px 6px; border-radius: 3px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🧪 FULL CUSTOMER FLOW TEST</h1>
+            <p class="subtitle">Simulasi perjalanan customer dari checkout hingga mendapat akun</p>
+        </div>
+
+        <div class="card">
+            <div class="step">
+                <div class="step-title">Step 1: Setup - Tambah 1 Akun untuk Dijual</div>
+                <div class="step-content">Pastikan ada stok akun yang siap dijual</div>
+                <button class="btn" onclick="runStep1()">▶ Jalankan Step 1</button>
+                <div id="step1-result"></div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">Step 2: Customer Membuat Order (Membeli)</div>
+                <div class="step-content">Customer di checkout page, membeli produk</div>
+                <button class="btn" onclick="runStep2()">▶ Jalankan Step 2</button>
+                <div id="step2-result"></div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">Step 3: Customer Lihat Payment Page & Klik "Saya Sudah Bayar"</div>
+                <div class="step-content">Customer confirm payment → Sistem auto-assign account</div>
+                <button class="btn" onclick="runStep3()">▶ Jalankan Step 3</button>
+                <div id="step3-result"></div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">Step 4: Customer REDIRECT ke /my-accounts (Auto)</div>
+                <div class="step-content">Success page redirect ke halaman view akun dengan email parameter</div>
+                <button class="btn" onclick="runStep4()">▶ Simulasi Redirect</button>
+                <div id="step4-result"></div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">Step 5: Customer Lihat Akun Di Page</div>
+                <div class="step-content">API retrieve account credentials berdasarkan email</div>
+                <button class="btn" onclick="runStep5()">▶ Jalankan Step 5</button>
+                <div id="step5-result"></div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">🎉 HASIL AKHIR: Full Flow Success?</div>
+                <div id="final-result" style="margin-top: 15px; padding: 15px; background: #f3f4f6; border-radius: 6px; min-height: 40px;"></div>
+                <button class="btn" onclick="runFullFlow()">▶ Run Full Workflow</button>
+                <button class="btn btn-secondary" onclick="location.reload()">↻ Reset</button>
+            </div>
+        </div>
+
+        <div class="card" id="debug-info" style="display: none;">
+            <h3>Debug Information</h3>
+            <table>
+                <tbody id="debug-table"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let testState = {
+            productId: 6,
+            customerId: 'fullflow_' + Date.now(),
+            customerEmail: 'fullflow_customer_' + Date.now() + '@test.com',
+            orderId: null
+        };
+
+        async function makeRequest(method, path, data = null, headers = {}) {
+            try {
+                const options = {
+                    method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-admin-key': 'admin123',
+                        ...headers
+                    }
+                };
+                if (data) options.body = JSON.stringify(data);
+
+                const response = await fetch(path, options);
+                const json = await response.json();
+                return { status: response.status, data: json };
+            } catch (err) {
+                return { status: 0, data: { error: err.message } };
+            }
+        }
+
+        function showResult(elementId, message, type = 'info') {
+            const el = document.getElementById(elementId);
+            el.innerHTML = `<div class="result ${type}">${message}</div>`;
+        }
+
+        function debug(key, value) {
+            const table = document.getElementById('debug-table');
+            const row = table.insertRow();
+            row.innerHTML = `<tr><td><code>${key}</code></td><td>${value}</td></tr>`;
+        }
+
+        async function runStep1() {
+            showResult('step1-result', '<div class="loader"></div> Menjalankan...', 'info');
+            try {
+                // Add 1 test account
+                const res = await makeRequest('POST', `/api/admin/products/${testState.productId}/accounts`, {
+                    accounts: [{
+                        username: 'netflix_premium_' + Date.now(),
+                        password: 'pass_' + Math.random().toString(36).substr(2, 9),
+                        email: 'support@netflix.com',
+                        extra_info: 'Full Flow Test Account'
+                    }]
+                });
+
+                if (res.data.inserted) {
+                    showResult('step1-result', `✅ ${res.data.inserted} akun ditambahkan ke inventory`, 'success');
+                } else {
+                    showResult('step1-result', `❌ Gagal: ${res.data.error}`, 'error');
+                }
+            } catch (err) {
+                showResult('step1-result', `❌ Error: ${err.message}`, 'error');
+            }
+        }
+
+        async function runStep2() {
+            showResult('step2-result', '<div class="loader"></div> Membuat order...', 'info');
+            try {
+                const res = await makeRequest('POST', '/api/orders', {
+                    product_id: testState.productId,
+                    customer_name: 'Test Full Flow Customer',
+                    customer_email: testState.customerEmail,
+                    customer_whatsapp: '6281234567890',
+                    payment_method: 'transfer'
+                });
+
+                if (res.data.orderId) {
+                    testState.orderId = res.data.orderId;
+                    debug('Order ID', testState.orderId);
+                    debug('Customer Email', testState.customerEmail);
+                    document.getElementById('debug-info').style.display = 'block';
+                    showResult('step2-result', `✅ Order dibuat: <code>${testState.orderId}</code><br/>Email: <code>${testState.customerEmail}</code>`, 'success');
+                }
+            } catch (err) {
+                showResult('step2-result', `❌ Error: ${err.message}`, 'error');
+            }
+        }
+
+        async function runStep3() {
+            showResult('step3-result', '<div class="loader"></div> Confirming payment...', 'info');
+            if (!testState.orderId) {
+                showResult('step3-result', '❌ Jalankan Step 2 terlebih dahulu!', 'error');
+                return;
+            }
+
+            try {
+                const res = await makeRequest('POST', `/api/orders/${testState.orderId}/confirm-payment`, {});
+                if (res.data.success) {
+                    debug('Payment Status', 'confirmed');
+                    debug('Account Status', 'should be assigned');
+                    showResult('step3-result', `✅ Payment confirmed untuk order: ${testState.orderId}<br/>Sistem AUTO-ASSIGN account ke order ini`, 'success');
+                }
+            } catch (err) {
+                showResult('step3-result', `❌ Error: ${err.message}`, 'error');
+            }
+        }
+
+        function runStep4() {
+            const redirectUrl = `/my-accounts?email=${encodeURIComponent(testState.customerEmail)}`;
+            debug('Redirect URL', redirectUrl);
+            showResult('step4-result', `✅ Redirect ke: <code>${redirectUrl}</code><br/><a href="${redirectUrl}" target="_blank" style="color: #0284c7; text-decoration: underline;">Buka Halaman (New Tab)</a>`, 'success');
+        }
+
+        async function runStep5() {
+            showResult('step5-result', '<div class="loader"></div> Retrieve accounts...', 'info');
+            try {
+                const res = await makeRequest('GET', `/api/my-accounts/${encodeURIComponent(testState.customerEmail)}`);
+                const accounts = res.data;
+
+                if (Array.isArray(accounts) && accounts.length > 0) {
+                    let html = `✅ Customer punya ${accounts.length} account(s):<br/><table>
+                        <tr><th>Username</th><th>Password</th><th>Product</th><th>Status</th></tr>`;
+                    
+                    accounts.forEach(acc => {
+                        html += `<tr>
+                            <td><code>${acc.username}</code></td>
+                            <td><code>${acc.password.substring(0, 5)}...</code></td>
+                            <td>${acc.product_name}</td>
+                            <td>✓ ${acc.status}</td>
+                        </tr>`;
+                    });
+                    html += '</table>';
+                    showResult('step5-result', html, 'success');
+                    debug('Accounts Retrieved', accounts.length);
+                } else {
+                    showResult('step5-result', `❌ Tidak ada account ditemukan untuk email: ${testState.customerEmail}`, 'error');
+                }
+            } catch (err) {
+                showResult('step5-result', `❌ Error: ${err.message}`, 'error');
+            }
+        }
+
+        async function runFullFlow() {
+            document.getElementById('final-result').innerHTML = '<div class="loader"></div> Running full flow...';
+            
+            await runStep1();
+            await new Promise(r => setTimeout(r, 500));
+            
+            await runStep2();
+            if (!testState.orderId) {
+                showResult('final-result', '❌ GAGAL: Tidak bisa membuat order', 'error');
+                return;
+            }
+            await new Promise(r => setTimeout(r, 500));
+            
+            await runStep3();
+            await new Promise(r => setTimeout(r, 500));
+            
+            await runStep5();
+            await new Promise(r => setTimeout(r, 500));
+
+            // Check final result
+            const res = await makeRequest('GET', `/api/my-accounts/${encodeURIComponent(testState.customerEmail)}`);
+            const accounts = res.data;
+
+            if (Array.isArray(accounts) && accounts.length > 0) {
+                document.getElementById('final-result').innerHTML = `
+                    <div class="result success">
+                        ✅ FULL FLOW SUCCESS!<br/><br/>
+                        Customer: ${testState.customerEmail}<br/>
+                        Order: ${testState.orderId}<br/>
+                        Accounts Retrieved: ${accounts.length}<br/>
+                        Status: Payment successful → Account assigned → Customer dapat akun ✓
+                    </div>
+                `;
+            } else {
+                document.getElementById('final-result').innerHTML = `
+                    <div class="result error">
+                        ❌ FLOW FAILED<br/>
+                        Customer could not retrieve accounts
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
